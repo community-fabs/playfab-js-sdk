@@ -1381,7 +1381,10 @@ export interface InventoryItem {
    * byte limit.
    */
   DisplayProperties?: any;
-  /** Only used for subscriptions. The date of when the item will expire in UTC. */
+  /**
+   * Only used for subscriptions. The effective expiration in UTC used for entitlement access. May include marketplace grace
+   * time.
+   */
   ExpirationDate?: string;
   /** The id of the item. This should correspond to the item id in the catalog. */
   Id?: string;
@@ -1501,6 +1504,8 @@ export interface PurchaseInventoryItemsOperation {
    * specified Store.
    */
   PriceAmounts?: PurchasePriceAmount[];
+  /** Details the overrides used in a purchase operation. */
+  PurchaseOverrides?: PurchaseOverridesInfo;
   /** The id of the Store to purchase the item from. */
   StoreId?: string;
 }
@@ -1576,8 +1581,6 @@ export interface PurchaseOverride {
 export interface PurchaseOverridesInfo {
   /** Details the overrides of item amounts granted in a purchase operation. */
   ItemsAmounts?: PurchaseOverride[];
-  /** Details the payout information override used in a purchase operation. */
-  PayoutAmount?: PurchaseOverride;
   /** Details the override of price amounts used in a purchase operation. */
   PriceAmounts?: PurchaseOverride[];
 }
@@ -2147,6 +2150,16 @@ export interface TransactionPurchaseDetails {
   ItemFriendlyId?: string;
   /** The id of the item that was purchased. */
   ItemId?: string;
+  /** The collection id the items were purchased by or null if it was the current collection. */
+  PayingCollectionId?: string;
+  /** The entity the items were purchased by or null if it was the current entity. */
+  PayingEntity?: EntityKey;
+  /** The id for the purchased shared across the paying and receiving entity. */
+  PurchaseId?: string;
+  /** The collection id the items were purchased for or null if it was the current collection. */
+  ReceivingCollectionId?: string;
+  /** The entity the items were purchased for or null if it was the current entity. */
+  ReceivingEntity?: EntityKey;
   /** The friendly id of the Store the item was purchased from or null. */
   StoreFriendlyId?: string;
   /** The id of the Store the item was purchased from or null. */

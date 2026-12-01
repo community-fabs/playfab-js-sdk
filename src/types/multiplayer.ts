@@ -961,7 +961,10 @@ export interface CreateLobbyResult extends IPlayFabResultCommon {
 }
 
 export interface CreateMatchmakingTicketRequest extends IPlayFabRequestCommon {
-  /** The User who created this ticket. */
+  /**
+   * The player creating this ticket. Must match a player caller, or be an existing title_player_account belonging to a title
+   * caller.
+   */
   Creator: MatchmakingPlayer;
   /** The optional custom tags associated with the request (e.g. build number, external trace identifiers, etc.). */
   CustomTags?: Record<string, string | null>;
@@ -2183,7 +2186,10 @@ export interface JoinLobbyResult extends IPlayFabResultCommon {
 export interface JoinMatchmakingTicketRequest extends IPlayFabRequestCommon {
   /** The optional custom tags associated with the request (e.g. build number, external trace identifiers, etc.). */
   CustomTags?: Record<string, string | null>;
-  /** The User who wants to join the ticket. Their Id must be listed in PlayFabIdsToMatchWith. */
+  /**
+   * The player joining the ticket, whose entity must be listed in MembersToMatchWith. Must match a player caller, or be an
+   * existing title_player_account belonging to a title caller.
+   */
   Member: MatchmakingPlayer;
   /** The name of the queue to join. */
   QueueName: string;

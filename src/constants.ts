@@ -39,7 +39,7 @@ export const AuthInfoMap = {
 } as const;
 
 export default {
-  sdkVersion: "1.222.260922",
-  sdkFingerprint: "JavaScriptSDK-1.222.260922",
+  sdkVersion: "1.223.261119",
+  sdkFingerprint: "JavaScriptSDK-1.223.261119",
   buildIdentifier: "ghactions_community-playfab-js-sdk",
 };

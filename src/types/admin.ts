@@ -274,7 +274,10 @@ export interface BanInfo {
    * @deprecated Please use UserFamilyType instead.
    */
   IncludeMicrosoftFamily?: boolean;
-  /** The IP address on which the ban was applied. May affect multiple players. */
+  /**
+   * Deprecated. The IP address stored on this legacy player ban. Use GetIPBansForTitle to read title-level IP bans.
+   * @deprecated Please use GetIPBansForTitle instead.
+   */
   IPAddress?: string;
   /** Unique PlayFab assigned ID of the user on whom the operation will be performed. */
   PlayFabId?: string;
@@ -307,7 +310,10 @@ export interface BanRequest {
    * @deprecated Please use UserFamilyType instead.
    */
   IncludeMicrosoftFamily?: boolean;
-  /** IP address to be banned. May affect multiple players. */
+  /**
+   * Deprecated. IP address to associate with this player ban. Use CreateIPBan to create a title-level IP ban.
+   * @deprecated Please use CreateIPBan instead.
+   */
   IPAddress?: string;
   /** Unique PlayFab assigned ID of the user on whom the operation will be performed. */
   PlayFabId: string;
@@ -2201,6 +2207,7 @@ type GenericErrorCodes = "Success"
   | "IPAddressNotFound"
   | "PSNNextGenNotConfiguredForTitle"
   | "InvalidNintendoIssuer"
+  | "NamespaceHasAutomation"
   | "MatchmakingEntityInvalid"
   | "MatchmakingPlayerAttributesInvalid"
   | "MatchmakingQueueNotFound"
@@ -5051,7 +5058,11 @@ export interface UpdateBanRequest {
    * @deprecated Please use UserFamilyType instead.
    */
   IncludeMicrosoftFamily?: boolean;
-  /** The updated IP address for the ban. Null for no change. */
+  /**
+   * Deprecated. The updated IP address for an existing player-bound IP ban. Use UpdateIPBan to update a title-level IP ban.
+   * Null for no change.
+   * @deprecated Please use UpdateIPBan instead.
+   */
   IPAddress?: string;
   /** Whether to make this ban permanent. Set to true to make this ban permanent. This will not modify Active state. */
   Permanent?: boolean;
