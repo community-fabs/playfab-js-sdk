@@ -1332,6 +1332,29 @@ export interface GetViewsResponse extends IPlayFabResultCommon {
   Views?: CatalogView[];
 }
 
+export interface GetXsollaPaymentTokenRequest extends IPlayFabRequestCommon {
+  /** The quantity of the item to purchase. (Default=1) */
+  Amount?: number;
+  /** The optional custom tags associated with the request (e.g. build number, external trace identifiers, etc.). */
+  CustomTags?: Record<string, string | null>;
+  /** The entity to perform this action on. */
+  Entity?: EntityKey;
+  /**
+   * The item to purchase, identified by its AlternateId. The Type is the marketplace alternate id type and the Value is the
+   * Xsolla SKU.
+   */
+  Item: InventoryItemReference;
+  /** The absolute http or https URL Xsolla redirects the player to after payment. */
+  ReturnUrl?: string;
+}
+
+export interface GetXsollaPaymentTokenResponse extends IPlayFabResultCommon {
+  /** The Xsolla order ID. Pass it to RedeemXsollaInventoryItems after payment. */
+  OrderId?: string;
+  /** The Xsolla payment token used to open the Xsolla Pay Station. Pass it to RedeemXsollaInventoryItems after payment. */
+  ProviderToken?: string;
+}
+
 export interface GooglePlayProductPurchase {
   /** The Product ID (SKU) of the InApp product purchased from the Google Play store. */
   ProductId?: string;
@@ -1814,6 +1837,35 @@ export interface RedeemSteamInventoryItemsRequest extends IPlayFabRequestCommon 
 }
 
 export interface RedeemSteamInventoryItemsResponse extends IPlayFabResultCommon {
+  /** The list of failed redemptions from the external marketplace. */
+  Failed?: RedemptionFailure[];
+  /** The list of successful redemptions from the external marketplace. */
+  Succeeded?: RedemptionSuccess[];
+  /** The Transaction IDs associated with the inventory modifications */
+  TransactionIds?: string[];
+}
+
+export interface RedeemXsollaInventoryItemsRequest extends IPlayFabRequestCommon {
+  /** The id of the entity&#39;s collection to perform this action on. (Default=&quot;default&quot;) */
+  CollectionId?: string;
+  /** The country code of the real money transaction. */
+  CountryCode?: CountryCode;
+  /** The optional custom tags associated with the request (e.g. build number, external trace identifiers, etc.). */
+  CustomTags?: Record<string, string | null>;
+  /** The entity to perform this action on. */
+  Entity?: EntityKey;
+  /**
+   * The inventory items to redeem. These items are required to have an alternate id that corresponds to the marketplace to
+   * redeem from.
+   */
+  Items?: InventoryItemReference[];
+  /** The Xsolla order ID returned by GetXsollaPaymentToken. */
+  OrderId: string;
+  /** The Xsolla payment token returned by GetXsollaPaymentToken. */
+  XsollaToken: string;
+}
+
+export interface RedeemXsollaInventoryItemsResponse extends IPlayFabResultCommon {
   /** The list of failed redemptions from the external marketplace. */
   Failed?: RedemptionFailure[];
   /** The list of successful redemptions from the external marketplace. */

@@ -36,6 +36,7 @@ import type {
   GetVersionedCatalogUploadStatusRequest,
   GetViewRequest,
   GetViewsRequest,
+  GetXsollaPaymentTokenRequest,
   ListVersionedCatalogsRequest,
   PublishDraftItemRequest,
   PurchaseInventoryItemsRequest,
@@ -46,6 +47,7 @@ import type {
   RedeemNintendoEShopInventoryItemsRequest,
   RedeemPlayStationStoreInventoryItemsRequest,
   RedeemSteamInventoryItemsRequest,
+  RedeemXsollaInventoryItemsRequest,
   ReportItemRequest,
   ReportItemReviewRequest,
   ReviewItemRequest,
@@ -93,6 +95,7 @@ import type {
   GetVersionedCatalogUploadStatusResponse,
   GetViewResponse,
   GetViewsResponse,
+  GetXsollaPaymentTokenResponse,
   ListVersionedCatalogsResponse,
   PublishDraftItemResponse,
   PurchaseInventoryItemsResponse,
@@ -103,6 +106,7 @@ import type {
   RedeemNintendoEShopInventoryItemsResponse,
   RedeemPlayStationStoreInventoryItemsResponse,
   RedeemSteamInventoryItemsResponse,
+  RedeemXsollaInventoryItemsResponse,
   ReportItemResponse,
   ReportItemReviewResponse,
   ReviewItemResponse,
@@ -845,6 +849,29 @@ export default function getEconomyApi(playfab: PlayfabClient) {
     },
 
     /**
+     * Get an Xsolla payment token for an item.
+     * 
+     * {@link https://docs.microsoft.com/rest/api/playfab/inventory/inventory/getxsollapaymenttoken Microsoft Documentation}
+     * @example
+     * await economyApi.getXsollaPaymentToken({
+     *   "Item": {
+     *     "AlternateId": {
+     *       "Type": "Xsolla",
+     *       "Value": "gold_pack_100"
+     *     }
+     *   },
+     *   "Amount": 1,
+     *   "ReturnUrl": "https://example.com/return"
+     * });
+     */
+    getXsollaPaymentToken (request: GetXsollaPaymentTokenRequest) {
+      return playfab.request<GetXsollaPaymentTokenResponse>("/Inventory/GetXsollaPaymentToken", {
+        body: request,
+        authType: "EntityToken",
+      });
+    },
+
+    /**
      * List versioned catalogs.
      * 
      * {@link https://docs.microsoft.com/rest/api/playfab/versionedcatalog/versionedcatalog/listversionedcatalogs Microsoft Documentation}
@@ -1015,6 +1042,23 @@ export default function getEconomyApi(playfab: PlayfabClient) {
      */
     redeemSteamInventoryItems (request: RedeemSteamInventoryItemsRequest) {
       return playfab.request<RedeemSteamInventoryItemsResponse>("/Inventory/RedeemSteamInventoryItems", {
+        body: request,
+        authType: "EntityToken",
+      });
+    },
+
+    /**
+     * Redeem items.
+     * 
+     * {@link https://docs.microsoft.com/rest/api/playfab/inventory/inventory/redeemxsollainventoryitems Microsoft Documentation}
+     * @example
+     * await economyApi.redeemXsollaInventoryItems({
+     *   "OrderId": "123456789",
+     *   "XsollaToken": "token"
+     * });
+     */
+    redeemXsollaInventoryItems (request: RedeemXsollaInventoryItemsRequest) {
+      return playfab.request<RedeemXsollaInventoryItemsResponse>("/Inventory/RedeemXsollaInventoryItems", {
         body: request,
         authType: "EntityToken",
       });
