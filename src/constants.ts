@@ -3,7 +3,7 @@ export interface PlayfabConfig {
   /** You must set this value for PlayFabSdk to work properly (Found in the Game Manager for your title, at the PlayFab Website) */
   titleId: string;
   /** For security reasons you must never expose this value to the client or players - You must set this value for Server-APIs to work properly (Found in the Game Manager for your title, at the PlayFab Website) */
-  developerSecretKey?: string;
+  developerSecretKey: string;
 }
 
 export type AuthContext = {
